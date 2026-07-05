@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FoodSave AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8)), 
+                        url('https://images.unsplash.com/photo-1482049016688-2d3e1b311543?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes cardPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.8s ease;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2E7D32;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #FF8C00;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #2E7D32, #4CAF50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+
+        .profile-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.3);
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #1B5E20;
+            margin-bottom: 15px;
+            animation: slideDown 0.8s ease 0.2s both;
+        }
+
+        .mission-text {
+            font-size: 1.3rem;
+            color: #37474F;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            animation: slideDown 0.8s ease 0.3s both;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideDown 0.8s ease;
+            animation-fill-mode: both;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+            background: white;
+        }
+
+        .card-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #4CAF50;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: rotate(5deg) scale(1.1);
+            border-color: #FF8C00;
+        }
+
+        .card-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            color: #1B5E20;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #546E7A;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .navbar {
+                padding: 15px;
+            }
+            
+            .logo {
+                font-size: 20px;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <i class="fas fa-leaf"></i> FoodSave AI
+        </div>
+        
+        <div class="nav-right">
+            <div class="profile-icon" onclick="window.location.href='profile.html'">
+                <i class="fas fa-user"></i>
+            </div>
+            <button class="logout-btn" onclick="handleLogout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <h1>FoodSave AI Dashboard</h1>
+        <div class="mission-text">
+            <i class="fas fa-heart" style="color: #FF8C00; margin-right: 10px;"></i>
+            Connecting food donors with those in need through AI-powered matching
+        </div>
+
+        <div class="cards-grid">
+            <div class="card" onclick="window.location.href='institution.html'">
+                <div class="card-icon">
+                    <img src="https://images.unsplash.com/photo-1552566624-52f8a3a6d9b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Institution">
+                </div>
+                <h3>Institutions</h3>
+                <p>Canteens, Mess, Hotels & Hospitals managing food inventory</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='event.html'">
+                <div class="card-icon">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Events">
+                </div>
+                <h3>Event Organizers</h3>
+                <p>Weddings, corporate events & functions</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='ngo.html'">
+                <div class="card-icon">
+                    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="NGO">
+                </div>
+                <h3>NGOs</h3>
+                <p>Non-profit organizations serving communities</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='house.html'">
+                <div class="card-icon">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="House">
+                </div>
+                <h3>House Users</h3>
+                <p>Households reducing food waste at home</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='volunteer.html'">
+                <div class="card-icon">
+                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Volunteers">
+                </div>
+                <h3>Volunteers</h3>
+                <p>Helping with food pickup and delivery</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='farmer.html'">
+                <div class="card-icon">
+                    <img src="https://images.unsplash.com/photo-1500595046743-0b0f1a7e9c4d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Farmers">
+                </div>
+                <h3>Cattle Farmers</h3>
+                <p>Farmers accepting food for animals</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogout() {
+            // Animate logout button
+            const btn = event.target.closest('.logout-btn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging out...';
+            
+            setTimeout(() => {
+                localStorage.removeItem('isLoggedIn');
+                window.location.href = 'logout.html';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

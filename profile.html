@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - FoodSave AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.75)), 
+                        url('https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2E7D32;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #FF8C00;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #2E7D32, #4CAF50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .profile-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.3);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideInLeft 0.5s ease;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #4CAF50;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .profile-avatar:hover img {
+            transform: scale(1.05);
+        }
+
+        .avatar-upload {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #4CAF50;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            border: 3px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .avatar-upload:hover {
+            background: #2E7D32;
+            transform: scale(1.1);
+        }
+
+        h2 {
+            color: #1B5E20;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .user-type-badge {
+            background: #4CAF50;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .profile-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: slideInLeft 0.5s ease;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            color: #1B5E20;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #E0E0E0;
+            padding-bottom: 15px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+        }
+
+        .info-item label {
+            display: block;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .info-item p {
+            color: #1B5E20;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 8px 0;
+        }
+
+        .info-item input, .info-item select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .info-item input:focus, .info-item select:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+        .btn:hover {
+            background: #2E7D32;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(46, 125, 50, 0.2);
+        }
+
+        .btn-edit {
+            background: #2196F3;
+            margin-top: 10px;
+        }
+
+        .btn-edit:hover {
+            background: #1976D2;
+        }
+
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #E0E0E0;
+            transition: all 0.3s ease;
+        }
+
+        .activity-item:hover {
+            background: #f1f8e9;
+            transform: translateX(5px);
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: #f1f8e9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4CAF50;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-details h4 {
+            color: #1B5E20;
+            margin-bottom: 3px;
+        }
+
+        .activity-details p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .activity-time {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .profile-section {
+                padding: 25px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <i class="fas fa-leaf"></i> FoodSave AI
+        </div>
+        
+        <div class="nav-right">
+            <div class="profile-icon" onclick="window.location.href='profile.html'">
+                <i class="fas fa-user"></i>
+            </div>
+            <button class="logout-btn" onclick="window.location.href='logout.html'">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="profile-header">
+            <div class="profile-avatar" onclick="document.getElementById('avatarInput').click()">
+                <img src="https://images.unsplash.com/photo-1494790108777-466fd853c773?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Profile">
+                <div class="avatar-upload">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <input type="file" id="avatarInput" accept="image/*" style="display: none;" onchange="updateAvatar()">
+            </div>
+            <h2>Sarah Johnson</h2>
+            <span class="user-type-badge">
+                <i class="fas fa-hands-helping"></i> Volunteer
+            </span>
+        </div>
+
+        <!-- Personal Information -->
+        <div class="profile-section">
+            <div class="section-title">
+                <i class="fas fa-user-circle"></i>
+                <h3>Personal Information</h3>
+                <button class="btn-edit" style="width: auto; margin-left: auto; padding: 8px 20px;" onclick="toggleEdit()">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+            </div>
+
+            <div id="viewMode">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Full Name</label>
+                        <p>Sarah Johnson</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Email Address</label>
+                        <p>sarah.j@example.com</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Phone Number</label>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Location</label>
+                        <p>Downtown, New York</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Member Since</label>
+                        <p>January 15, 2024</p>
+                    </div>
+                    <div class="info-item">
+                        <label>User Type</label>
+                        <p>Volunteer</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="editMode" style="display: none;">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Full Name</label>
+                        <input type="text" value="Sarah Johnson">
+                    </div>
+                    <div class="info-item">
+                        <label>Email Address</label>
+                        <input type="email" value="sarah.j@example.com">
+                    </div>
+                    <div class="info-item">
+                        <label>Phone Number</label>
+                        <input type="tel" value="+1 (555) 123-4567">
+                    </div>
+                    <div class="info-item">
+                        <label>Location</label>
+                        <input type="text" value="Downtown, New York">
+                    </div>
+                </div>
+                <button class="btn" onclick="saveProfile()" style="margin-top: 20px;">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="profile-section">
+            <div class="section-title">
+                <i class="fas fa-chart-line"></i>
+                <h3>Your Impact</h3>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;">
+                <div class="stats-card">
+                    <div class="stats-number">47</div>
+                    <div>Deliveries Completed</div>
+                </div>
+                <div class="stats-card" style="background: linear-gradient(135deg, #FF9800, #F57C00);">
+                    <div class="stats-number">320 kg</div>
+                    <div>Food Delivered</div>
+                </div>
+                <div class="stats-card" style="background: linear-gradient(135deg, #2196F3, #1976D2);">
+                    <div class="stats-number">850+</div>
+                    <div>People Fed</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Volunteer Details -->
+        <div class="profile-section">
+            <div class="section-title">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>Volunteer Details</h3>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Vehicle Type</label>
+                    <p>Motorcycle</p>
+                </div>
+                <div class="info-item">
+                    <label>Available Days</label>
+                    <p>Monday, Tuesday, Wednesday, Friday</p>
+                </div>
+                <div class="info-item">
+                    <label>Time Slots</label>
+                    <p>Afternoon (12 PM - 4 PM)</p>
+                </div>
+                <div class="info-item">
+                    <label>Coverage Area</label>
+                    <p>Zone A, Downtown Area</p>
+                </div>
+                <div class="info-item">
+                    <label>ID Verification</label>
+                    <p><i class="fas fa-check-circle" style="color: #4CAF50;"></i> Verified (Aadhar)</p>
+                </div>
+                <div class="info-item">
+                    <label>NGO Affiliation</label>
+                    <p>Hope Foundation</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="profile-section">
+            <div class="section-title">
+                <i class="fas fa-history"></i>
+                <h3>Recent Activity</h3>
+            </div>
+
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="activity-details">
+                        <h4>Completed Delivery</h4>
+                        <p>Grand Hotel → Hope Shelter (45 people)</p>
+                    </div>
+                    <div class="activity-time">2 hours ago</div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="activity-details">
+                        <h4>Accepted Task</h4>
+                        <p>Tech Conference → City Shelter (75 boxes)</p>
+                    </div>
+                    <div class="activity-time">Yesterday</div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="activity-details">
+                        <h4>Received Recognition</h4>
+                        <p>Volunteer of the Week Award</p>
+                    </div>
+                    <div class="activity-time">3 days ago</div>
+                </li>
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="activity-details">
+                        <h4>Food Verification</h4>
+                        <p>Verified 3 food donations</p>
+                    </div>
+                    <div class="activity-time">5 days ago</div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Account Settings -->
+        <div class="profile-section">
+            <div class="section-title">
+                <i class="fas fa-cog"></i>
+                <h3>Account Settings</h3>
+            </div>
+
+            <div style="display: grid; gap: 15px;">
+                <button class="btn" style="background: #2196F3;" onclick="changePassword()">
+                    <i class="fas fa-key"></i> Change Password
+                </button>
+                <button class="btn" style="background: #ff9800;" onclick="notificationSettings()">
+                    <i class="fas fa-bell"></i> Notification Settings
+                </button>
+                <button class="btn" style="background: #f44336;" onclick="deleteAccount()">
+                    <i class="fas fa-trash-alt"></i> Delete Account
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleEdit() {
+            document.getElementById('viewMode').style.display = 'none';
+            document.getElementById('editMode').style.display = 'block';
+        }
+
+        function saveProfile() {
+            alert('✅ Profile updated successfully!');
+            document.getElementById('viewMode').style.display = 'block';
+            document.getElementById('editMode').style.display = 'none';
+        }
+
+        function updateAvatar() {
+            alert('📸 Profile picture updated!');
+        }
+
+        function changePassword() {
+            alert('🔐 Password change email sent to your registered email.');
+        }
+
+        function notificationSettings() {
+            alert('🔔 Opening notification settings...');
+        }
+
+        function deleteAccount() {
+            if(confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                alert('Account deletion requested. You will receive a confirmation email.');
+            }
+        }
+    </script>
+</body>
+</html>

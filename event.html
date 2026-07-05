@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Organizer - FoodSave AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.75)), 
+                        url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2E7D32;
+            cursor: pointer;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #FF8C00;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #2E7D32, #4CAF50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: #1B5E20;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideIn 0.5s ease;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #1B5E20;
+            font-size: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #37474F;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .food-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .food-type-item {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .food-type-item:hover {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .food-type-item.selected {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #2E7D32;
+            transform: translateY(-2px);
+        }
+
+        .location-detect {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .location-detect button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <i class="fas fa-leaf"></i> FoodSave AI
+        </div>
+        
+        <div class="nav-right">
+            <div class="profile-icon" onclick="window.location.href='profile.html'">
+                <i class="fas fa-user"></i>
+            </div>
+            <button class="logout-btn" onclick="window.location.href='logout.html'">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2><i class="fas fa-calendar-alt"></i> Event Organizer Dashboard</h2>
+
+        <!-- Registration Form -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-user-tie"></i>
+                <h3>Organizer Registration</h3>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Organizer Name</label>
+                    <input type="text" placeholder="Enter name" value="John Smith">
+                </div>
+                <div class="form-group">
+                    <label>Organization/College/Company</label>
+                    <input type="text" placeholder="Enter organization" value="Tech Corp">
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" placeholder="Enter location" value="Downtown">
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="tel" placeholder="Enter contact" value="+1234567890">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter email" value="organizer@example.com">
+                </div>
+            </div>
+        </div>
+
+        <!-- Event Planning Form -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>Event Planning</h3>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Event Name</label>
+                    <input type="text" placeholder="Enter event name" value="Annual Conference 2024">
+                </div>
+                <div class="form-group">
+                    <label>Event Date</label>
+                    <input type="date" value="2024-02-15">
+                </div>
+                <div class="form-group">
+                    <label>Start Time</label>
+                    <input type="time" value="10:00">
+                </div>
+                <div class="form-group">
+                    <label>End Time</label>
+                    <input type="time" value="18:00">
+                </div>
+                <div class="form-group">
+                    <label>Expected Guests</label>
+                    <input type="number" placeholder="Number of guests" value="200">
+                </div>
+                <div class="form-group">
+                    <label>Event Type</label>
+                    <select>
+                        <option>Wedding</option>
+                        <option>College Event</option>
+                        <option selected>Corporate Event</option>
+                        <option>Religious Event</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label>Food Types Served</label>
+                <div class="food-types">
+                    <div class="food-type-item selected" onclick="toggleFood(this)">Rice</div>
+                    <div class="food-type-item selected" onclick="toggleFood(this)">Curry</div>
+                    <div class="food-type-item" onclick="toggleFood(this)">Bread</div>
+                    <div class="food-type-item" onclick="toggleFood(this)">Sweets</div>
+                    <div class="food-type-item" onclick="toggleFood(this)">Snacks</div>
+                    <div class="food-type-item" onclick="toggleFood(this)">Drinks</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Venue Address</label>
+                <textarea rows="3" placeholder="Enter venue address">123 Convention Center, Downtown</textarea>
+            </div>
+        </div>
+
+        <!-- Excess Food Donation -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>Excess Food Donation</h3>
+            </div>
+
+            <div class="food-safety-alert" style="background: #fff3e0; border-left: 5px solid #ff9800; padding: 15px; margin-bottom: 20px; border-radius: 10px;">
+                <i class="fas fa-clock" style="color: #ff9800; font-size: 1.5rem; margin-right: 10px;"></i>
+                <strong>Food Safety:</strong> Cooked food at room temperature safe for 4-6 hours. Timer started.
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Food Items Available</label>
+                    <input type="text" placeholder="e.g., Rice, Curry" value="Rice, Curry, Bread">
+                </div>
+                <div class="form-group">
+                    <label>People it can feed</label>
+                    <input type="number" placeholder="Number" value="50">
+                </div>
+                <div class="form-group">
+                    <label>Current Time</label>
+                    <input type="time" value="14:30" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Food Type</label>
+                    <select>
+                        <option selected>Cooked Food</option>
+                        <option>Packed Food</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Storage Method</label>
+                    <select>
+                        <option>Room Temperature</option>
+                        <option selected>Refrigerated</option>
+                        <option>Open Air</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Cooking Time</label>
+                    <input type="time" value="12:00">
+                </div>
+                <div class="form-group">
+                    <label>Volunteers Available</label>
+                    <select>
+                        <option>Yes, for packing</option>
+                        <option>No volunteers</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Distribution</label>
+                    <select>
+                        <option selected>Direct Distribution</option>
+                        <option>Through NGO</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <h4><i class="fas fa-truck"></i> Pickup or Delivery</h4>
+                <div class="form-group" style="margin-top: 10px;">
+                    <select>
+                        <option>We will deliver</option>
+                        <option selected>Need pickup</option>
+                    </select>
+                </div>
+
+                <div class="location-detect" style="margin-top: 15px;">
+                    <input type="text" placeholder="Pickup address" value="123 Event Street, Downtown" style="flex: 1;">
+                    <button onclick="detectLocation()"><i class="fas fa-map-marker-alt"></i> Detect</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <h4><i class="fas fa-camera"></i> Upload Food Photos</h4>
+                <input type="file" accept="image/*" multiple style="margin: 10px 0;">
+            </div>
+
+            <button class="btn" style="margin-top: 20px;" onclick="donateFood()">
+                <i class="fas fa-gift"></i> Register Donation
+            </button>
+        </div>
+
+        <!-- Volunteer Matching -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-users"></i>
+                <h3>Available Volunteers</h3>
+            </div>
+            
+            <div style="display: grid; gap: 15px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #f5f5f5; border-radius: 10px;">
+                    <div>
+                        <strong>Sarah Johnson</strong> - 2 km away
+                        <div><small>Available: 2:00 PM - 6:00 PM</small></div>
+                    </div>
+                    <button class="btn" style="padding: 8px 15px;">Assign</button>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #f5f5f5; border-radius: 10px;">
+                    <div>
+                        <strong>Mike Chen</strong> - 3.5 km away
+                        <div><small>Available: 3:00 PM - 7:00 PM</small></div>
+                    </div>
+                    <button class="btn" style="padding: 8px 15px;">Assign</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleFood(element) {
+            element.classList.toggle('selected');
+        }
+
+        function detectLocation() {
+            alert('📍 Location detection started...\nSimulating: Address detected successfully!');
+        }
+
+        function donateFood() {
+            const btn = event.target;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
+            
+            setTimeout(() => {
+                alert('✅ Food donation registered! Volunteers will be notified.');
+                btn.innerHTML = '<i class="fas fa-gift"></i> Register Donation';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
